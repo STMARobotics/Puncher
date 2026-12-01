@@ -8,17 +8,17 @@
     "dev": "node --env-file-if-exists=../.env --import tsx local.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1161.0",
-    "@aws-sdk/client-ssm": "^3.1161.0",
-    "@aws-sdk/lib-dynamodb": "^3.1161.0",
+    "@aws-sdk/client-dynamodb": "^3.1179.0",
+    "@aws-sdk/client-ssm": "^3.1179.0",
+    "@aws-sdk/lib-dynamodb": "^3.1179.0",
     "@js-temporal/polyfill": "^0.5.1",
-    "google-auth-library": "^11.3.2"
+    "google-auth-library": "^11.3.4"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
