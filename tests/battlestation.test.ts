@@ -106,7 +106,8 @@ it("requires the dedicated bearer token before any member reads; cookies cannot 
 });
 
 it("returns only student identity, name, active status and fresh current presence without writes", async () => {
-  const { app, db } = await fixture();
+  const memory = new MemoryStore();
+  const { app, db } = await fixture(memory);
   await app.scan(device, "000123", uid());
   await atomic(db, async (tx) => {
     const member = (await tx.get(key("USER#member-b")))!;
@@ -116,7 +117,7 @@ it("returns only student identity, name, active status and fresh current presenc
       displayName: "private@stmarobotics.org",
     });
   });
-  const before = structuredClone([...db.rows.entries()]);
+  const before = structuredClone([...memory.rows.entries()]);
   const commit = vi
     .spyOn(db, "commit")
     .mockRejectedValue(Error("The API must not write"));
@@ -146,7 +147,7 @@ it("returns only student identity, name, active status and fresh current presenc
     /@|000123|000456|barcode|email|sessionId|credited|secret|AUDIT|pk|sk/,
   );
   expect(commit).not.toHaveBeenCalled();
-  expect([...db.rows.entries()]).toEqual(before);
+  expect([...memory.rows.entries()]).toEqual(before);
 });
 
 it("paginates discovery and ignores stale index role/active fields in favor of authoritative members", async () => {
