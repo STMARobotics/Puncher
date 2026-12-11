@@ -4,6 +4,8 @@ For Google sign-in, member roles and attendance cards, see the [mentor workflow]
 
 Cross-app integration foundation and rollout: [app harmonization](docs/app-harmonization.md).
 
+Optional read-only BattleStation student/presence API: [contract and opt-in setup](docs/battlestation-api.md).
+
 STMA Robotics / FRC Team 7028 shop timeclock, outreach and competition attendance, and operational administration. AWS-hosted with DynamoDB. Stats is a separate read-only application.
 
 Start with [local development](docs/local-development.md). Node 24+, npm and DynamoDB Local are required. Copy .env.example to .env, start `docker compose up -d`, then run `npm ci`, `npm run db:init`, `npm run seed`, and `npm run dev`. Open http://localhost:5173 and select Start kiosk. Generate an activation QR as a local mentor in a separate window. Synthetic card mappings: 000123 and 000456.

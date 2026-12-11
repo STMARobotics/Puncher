@@ -287,6 +287,47 @@ export class BackendStack extends cdk.Stack {
       "KioskIntegration",
       kiosk,
     );
+    // Opt-in service route. Reuse Staff, with its own token, never human/kiosk cookies.
+    const battlestationParameter = this.node.tryGetContext(
+      "battlestationTokenParameter",
+    );
+    if (
+      battlestationParameter !== undefined &&
+      battlestationParameter !== false
+    ) {
+      if (battlestationParameter !== "/puncher/battlestation-api-token")
+        throw new Error(
+          "Use /puncher/battlestation-api-token for the BattleStation service token.",
+        );
+      const parameterArn = `arn:${cdk.Aws.PARTITION}:ssm:${this.region}:${this.account}:parameter${battlestationParameter}`;
+      staff.addEnvironment(
+        "BATTLESTATION_TOKEN_PARAMETER",
+        battlestationParameter,
+      );
+      staff.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ["ssm:GetParameter"],
+          resources: [parameterArn],
+        }),
+      );
+      staff.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ["kms:Decrypt"],
+          resources: ["*"],
+          conditions: {
+            StringEquals: {
+              "kms:ViaService": `ssm.${this.region}.amazonaws.com`,
+              "kms:EncryptionContext:PARAMETER_ARN": parameterArn,
+            },
+          },
+        }),
+      );
+      this.api.addRoutes({
+        path: "/api/integrations/battlestation/v1/snapshot",
+        methods: [http.HttpMethod.GET],
+        integration: staffIntegration,
+      });
+    }
     this.api.addRoutes({
       path: "/api/kiosk/{proxy+}",
       methods: [http.HttpMethod.ANY],
