@@ -1,5 +1,6 @@
 import { Puncher } from "./domain";
 import { shopTotals } from "./shop-totals";
+import { battlestationApi, BATTLESTATION_PATH } from "./battlestation";
 import {
   human,
   device,
@@ -73,6 +74,7 @@ export async function dispatch(req: Request, db: Store = store()) {
         403,
       );
     const b = req.body || {};
+    if (path === BATTLESTATION_PATH) return battlestationApi(req, db);
     const cookieName = c.local
       ? "puncher-local-device"
       : "__Host-puncher-device";
